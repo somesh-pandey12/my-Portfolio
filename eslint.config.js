@@ -23,11 +23,7 @@ export default defineConfig([
       },
     },
     rules: {
-<<<<<<< HEAD
       'no-unused-vars': ['error', { argsIgnorePattern: '^Icon$', varsIgnorePattern: '^[A-Z_]' }],
-=======
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
->>>>>>> 2deb5a09e41b025b6c6397371247feb70a4a6133
     },
   },
 ])
