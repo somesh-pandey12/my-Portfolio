@@ -1,18 +1,88 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fafaff" />
-    <title>Somesh Pandey | Software Engineer</title>
-    <meta
-      name="description"
-      content="Somesh Pandey, React Developer Intern at DAMS (eMedicoz). Explore my full-stack projects, technical experience and résumé."
-    />
-    <link rel="icon" href="/mark.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somesh Pandey | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Somesh Pandey, a final-year B.Tech CSE (AI) student building MERN and AI apps.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1917;--soft:#57534e;--line:#e7e5e4;--accent:#0f766e}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1413;--card:#14201f;--ink:#e7e5e4;--soft:#a8b5b2;--line:#2b3d3a;--accent:#5eead4}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:18px;padding:18px 0;font-size:14px}
+nav b{margin-right:auto}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:32px;padding:40px 0 56px}
+.hero div{flex:1 1 340px}
+.hero img{width:240px;height:240px;border-radius:50%;object-fit:cover;border:5px solid var(--accent);margin:auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1}
+h2{font-size:24px;margin:48px 0 16px}
+p,li,small{color:var(--soft)}
+.btn{display:inline-block;margin:20px 10px 0 0;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
+.btn.main{background:#0f766e;color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+ul{padding-left:18px}
+footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Somesh Pandey</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+
+<header class="hero">
+  <div>
+    <h1>Hi, I’m Somesh.<br>I build web apps with AI.</h1>
+    <p style="margin-top:16px">Final-year B.Tech Computer Science (AI) student in New Delhi. I work with the MERN stack, REST APIs, secure login and LLM features, and I’ve solved 150+ DSA problems.</p>
+    <a class="btn main" href="#projects">See my work</a><a class="btn" href="Somesh_Resume.pdf" download>Download resume</a>
+  </div>
+  <img src="somesh.jpg" alt="Somesh Pandey">
+</header>
+
+<h2 id="projects">Projects</h2>
+<div class="grid">
+  <article class="card"><h3>PadhLoo</h3><small>AI study platform</small>
+    <ul><li>MERN platform with Google sign-in and JWT authentication.</li><li>Groq AI for multilingual tutoring, photo solving and auto-scored quizzes.</li></ul>
+    <a class="btn" href="https://my-trainer-self.vercel.app" target="_blank" rel="noopener">Live demo</a></article>
+  <article class="card"><h3>TruthLens</h3><small>AI fake news detector</small>
+    <ul><li>Checks news credibility with React, Node.js, MongoDB, Flask and Groq AI.</li><li>NLP-based credibility scoring and JWT authentication.</li></ul>
+    <a class="btn" data-link="truthlens">Live demo</a></article>
+  <article class="card"><h3>FoodVerse</h3><small>MERN food delivery app</small>
+    <ul><li>Real-time cart and Razorpay payments.</li><li>Responsive interface built with Tailwind CSS.</li></ul>
+    <a class="btn" data-link="foodverse">Live demo</a></article>
+</div>
+
+<h2 id="skills">Skills</h2>
+<div class="grid">
+  <div class="card"><h3>Frontend</h3><p>React.js, Next.js, Tailwind CSS, HTML, CSS</p></div>
+  <div class="card"><h3>Backend and data</h3><p>Node.js, Express.js, REST APIs, JWT, MongoDB, MySQL</p></div>
+  <div class="card"><h3>AI/ML</h3><p>NLP, LLMs (Llama), FastAPI, Groq API</p></div>
+  <div class="card"><h3>Languages and tools</h3><p>C++, JavaScript, Python, Git, GitHub, Postman, Vercel, Render</p></div>
+</div>
+
+<h2 id="experience">Experience and education</h2>
+<div class="grid">
+  <div class="card"><h3>Full Stack Developer (Freelance)</h3><small>2025 to present</small><ul><li>Developed 3+ MERN applications with REST APIs.</li><li>Added JWT and OAuth login and LLM-based features.</li><li>Deployed on Vercel and Render.</li></ul></div>
+  <div class="card"><h3>B.Tech CSE (AI)</h3><small>2023 to 2027</small><p>KCC Institute of Technology and Management, AKTU</p><h3 style="margin-top:14px">Class XII, UP Board</h3><small>2021 to 2022, 75%</small></div>
+  <div class="card"><h3>Achievements</h3><ul><li>DSA practice on LeetCode.</li><li>Participated in Smart India Hackathon.</li><li>Participated in a 36-hour codathon.</li></ul></div>
+</div>
+
+<footer id="contact"><h3>Let’s talk</h3>
+  <p>Open to internships and developer roles.</p>
+  <a class="btn main" href="mailto:someshpandeycil@gmail.com">Email me</a>
+  <a class="btn" href="https://github.com/somesh-pandey12" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn" data-link="linkedin">LinkedIn</a><a class="btn" data-link="leetcode">LeetCode</a>
+</footer>
+</div>
+<script>
+// Paste your links between the quotes. Buttons without a link stay hidden.
+const links = { truthlens: '', foodverse: '', linkedin: '', leetcode: '' };
+document.querySelectorAll('[data-link]').forEach((a) => {
+  const url = links[a.dataset.link];
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.hidden = true;
+});
+</script>
+</body>
 </html>
