@@ -261,7 +261,7 @@ export default function App() {
               <a className="btn primary" href="#projects">
                 View projects <FiArrowDown />
               </a>
-              <a className="btn" href="/Somesh-Pandey-Resume.pdf" download>
+              <a className="btn" href="/Somesh Pandey_Resume.pdf" download>
                 Résumé <FiDownload />
               </a>
             </div>
@@ -495,7 +495,7 @@ export default function App() {
             </p>
             <a
               className="inline"
-              href="/Somesh-Pandey-Resume.pdf"
+              href="/Somesh Pandey_Resume.pdf"
               target="_blank"
               rel="noreferrer"
             >

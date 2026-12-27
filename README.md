@@ -41,7 +41,7 @@ Open **src/data/projects.js**. Paste this object just after the opening bracket 
 
 ## Portfolio assets and deployment
 
-The headshot is public/somesh.png. The downloadable résumé is public/Somesh-Pandey-Resume.pdf.
+The headshot is public/somesh.png. The downloadable résumé is public/Somesh Pandey_Resume.pdf.
 To update the internship, edit the introduction and Experience in src/App.jsx and replace the PDF.
 The carousel advances every 6.5 seconds while visible. Selecting a project pauses motion. Press Play to resume.
 
