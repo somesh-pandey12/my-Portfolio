@@ -77,8 +77,14 @@ footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line)}
 </footer>
 </div>
 <script>
-// Paste your links between the quotes. Buttons without a link stay hidden.
-const links = { truthlens: '', foodverse: '', linkedin: '', leetcode: '' };
+
+const links = {
+  truthlens: 'https://truth-lens-ai-pi-nine.vercel.app',
+  foodverse: 'https://food-verse-mern-app.vercel.app',
+  padhLoo: 'https://my-trainer-self.vercel.app',
+  linkedin: 'https://www.linkedin.com/in/somesh-pandey-536222296',
+  leetcode: 'https://leetcode.com/u/somesh_pandey/',
+};
 document.querySelectorAll('[data-link]').forEach((a) => {
   const url = links[a.dataset.link];
   if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.hidden = true;
