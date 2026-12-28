@@ -18,7 +18,7 @@ import {
 } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn, FaHamburger } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { FiArrowLeft, FiArrowRight, FiPause, FiDownload } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiPause } from "react-icons/fi";
 import {
   SiReact,
   SiMongodb,
@@ -261,9 +261,6 @@ export default function App() {
               <a className="btn primary" href="#projects">
                 View projects <FiArrowDown />
               </a>
-              <a className="btn" href="/Somesh Pandey Resume.pdf" download>
-                Résumé <FiDownload />
-              </a>
             </div>
             <div className="location">
               <Socials />
@@ -490,17 +487,9 @@ export default function App() {
             <p>
               Outside my internship, I practice data structures and algorithms
               in C++. I’ve solved{" "}
-              <a href={links[2][2]}>100+ problems on LeetCode</a> and
+              <a href={links[2][2]}>200+ problems on LeetCode</a> and
               participated in the 36-hour HackIndia hackathon.
             </p>
-            <a
-              className="inline"
-              href="/Somesh Pandey Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open résumé <FiArrowUpRight />
-            </a>
           </div>
         </section>
         <section id="contact">
