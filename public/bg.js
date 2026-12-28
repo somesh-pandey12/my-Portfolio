@@ -9,6 +9,7 @@
   const mouse = { x: -999, y: -999 };
   const random = (max) => Math.random() * max;
   let w, h, dots;
+  let star = null;
 
   function setup() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -29,7 +30,7 @@
       const y = h * (0.5 + 0.38 * Math.cos(time / 9000 + i * 2.4));
       const r = Math.max(w, h) * 0.35;
       const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
-      glow.addColorStop(0, `rgba(${color},0.16)`);
+      glow.addColorStop(0, `rgba(${color},0.24)`);
       glow.addColorStop(1, `rgba(${color},0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
@@ -48,6 +49,18 @@
         }
       }
     });
+    // now and then a shooting star
+    if (!calm && !star && Math.random() < 0.006) star = { x: random(w), y: random(h / 2), life: 1 };
+    if (star) {
+      const tail = ctx.createLinearGradient(star.x, star.y, star.x - 110, star.y - 55);
+      tail.addColorStop(0, `rgba(167,139,250,${star.life})`);
+      tail.addColorStop(1, 'rgba(167,139,250,0)');
+      ctx.strokeStyle = tail; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(star.x, star.y); ctx.lineTo(star.x - 110, star.y - 55); ctx.stroke();
+      ctx.lineWidth = 1;
+      star.x += 9; star.y += 4.5; star.life -= 0.015;
+      if (star.life <= 0) star = null;
+    }
     if (!calm) requestAnimationFrame(draw);
   }
 

@@ -2,93 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Somesh Pandey | Full Stack Developer</title>
-<meta name="description" content="Portfolio of Somesh Pandey, a final-year B.Tech CSE (AI) student building MERN and AI apps.">
+<title>Somesh Pandey | Frontend React Developer</title>
+<meta name="description" content="Somesh Pandey, Frontend React Developer at DAMS | eMedicoz. Projects, experience, education and skills.">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1917;--soft:#57534e;--line:#e7e5e4;--accent:#0f766e}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1413;--card:#14201f;--ink:#e7e5e4;--soft:#a8b5b2;--line:#2b3d3a;--accent:#5eead4}}
+:root{--bg:#070b14;--card:#ffffff0b;--ink:#f1f5f9;--soft:#a9b4c6;--line:#ffffff1c;--a:#5eead4;--b:#a78bfa}
+:root.light{--bg:#f6f7fb;--card:#ffffffd9;--ink:#111827;--soft:#4b5563;--line:#11182718;--a:#0f766e;--b:#6d28d9}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:16px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:960px;margin:auto;padding:0 20px}
-a{color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:18px;padding:18px 0;font-size:14px}
-nav b{margin-right:auto}
-.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:32px;padding:40px 0 56px}
-.hero div{flex:1 1 340px}
-.hero img{width:240px;height:240px;border-radius:50%;object-fit:cover;border:5px solid var(--accent);margin:auto}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.1}
-h2{font-size:24px;margin:48px 0 16px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{font:16px/1.7 system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+a{color:var(--a);text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:14px 0;font-size:14px}
+nav b{margin-right:auto;font-size:18px}
+nav a{color:var(--soft)}nav a.on{color:var(--ink);border-bottom:2px solid var(--a)}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:40px;min-height:82vh;padding:40px 0}
+.hero>div:first-child{flex:1 1 380px}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font-size:13px}
+.tag:before{content:"●";color:#22c55e;margin-right:8px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.08;margin:18px 0 8px;letter-spacing:-.02em}
+h1 span,h2 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{font-size:clamp(20px,3vw,28px);min-height:1.7em;font-weight:600}
+.type:after{content:"|";color:var(--a);animation:blink 1s steps(1) infinite}
 p,li,small{color:var(--soft)}
-.btn{display:inline-block;margin:20px 10px 0 0;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
-.btn.main{background:#0f766e;color:#fff}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.btn{display:inline-block;margin:18px 10px 0 0;padding:10px 20px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--a)}
+.btn.main{background:linear-gradient(90deg,#0f766e,#6d28d9);color:#fff;border:0}
+.photo{margin:auto;width:min(300px,72vw);aspect-ratio:1;border-radius:50%;padding:5px;position:relative;animation:float 6s ease-in-out infinite}
+.photo:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a),var(--b),#f59e0b,var(--a));animation:spin 8s linear infinite}
+.photo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
+.stats b{display:block;font-size:34px}
+h2{font-size:clamp(28px,4vw,38px);margin:0 0 24px}
+section{padding:56px 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--a);box-shadow:0 18px 50px #0004}
 ul{padding-left:18px}
-footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line)}
+.line{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:20px}
+.line .card{position:relative}
+.line .card:before{content:"";position:absolute;left:-33px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px #5eead433}
+.now{float:right;font-size:12px;border:1px solid var(--a);color:var(--a);border-radius:99px;padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips i{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+footer{text-align:center;padding:64px 0;border-top:1px solid var(--line)}
+#up{position:fixed;right:18px;bottom:18px;z-index:15;display:none}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.js .reveal.show{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><b>Somesh Pandey</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-
-<header class="hero">
+<div id="bar"></div>
+<header class="top"><div class="wrap"><nav>
+<b>SP<span style="color:var(--a)">.</span></b>
+<a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+<button id="theme" aria-label="Change theme">◐</button>
+</nav></div></header>
+<main class="wrap">
+<div class="hero">
   <div>
-    <h1>Hi, I’m Somesh.<br>I build web apps with AI.</h1>
-    <p style="margin-top:16px">Final-year B.Tech Computer Science (AI) student in New Delhi. I work with the MERN stack, REST APIs, secure login and LLM features, and I’ve solved 200+ DSA problems.</p>
-    <a class="btn main" href="#projects">See my work</a>
+    <span class="tag">Working at DAMS | eMedicoz</span>
+    <h1>Hi, I’m <span>Somesh Pandey</span></h1>
+    <div class="type" id="type">Frontend React Developer</div>
+    <p>I build fast, clean interfaces in React, and full-stack apps with Node.js and AI. Final-year B.Tech CSE (AI) student in New Delhi.</p>
+    <a class="btn main" href="#projects">See my work</a><a class="btn" href="#contact">Hire me</a>
   </div>
-  <img src="somesh.jpg" alt="Somesh Pandey">
-</header>
-
-<h2 id="projects">Projects</h2>
-<div class="grid">
-  <article class="card"><h3>PadhLoo</h3><small>AI study platform</small>
-    <ul><li>MERN platform with Google sign-in and JWT authentication.</li><li>Groq AI for multilingual tutoring, photo solving and auto-scored quizzes.</li></ul>
-    <a class="btn" href="https://my-trainer-self.vercel.app" target="_blank" rel="noopener">Live demo</a></article>
-  <article class="card"><h3>TruthLens</h3><small>AI fake news detector</small>
-    <ul><li>Checks news credibility with React, Node.js, MongoDB, Flask and Groq AI.</li><li>NLP-based credibility scoring and JWT authentication.</li></ul>
-    <a class="btn" data-link="truthlens">Live demo</a></article>
-  <article class="card"><h3>FoodVerse</h3><small>MERN food delivery app</small>
-    <ul><li>Real-time cart and Razorpay payments.</li><li>Responsive interface built with Tailwind CSS.</li></ul>
-    <a class="btn" data-link="foodverse">Live demo</a></article>
+  <div class="photo"><img src="somesh.jpg" alt="Somesh Pandey"></div>
+</div>
+<div class="stats reveal">
+  <div class="card"><b data-count="200">200</b><small>DSA problems (200+)</small></div>
+  <div class="card"><b data-count="3">3</b><small>MERN apps as freelancer (3+)</small></div>
+  <div class="card"><b data-count="36">36</b><small>hour codathon</small></div>
 </div>
 
-<h2 id="skills">Skills</h2>
-<div class="grid">
-  <div class="card"><h3>Frontend</h3><p>React.js, Next.js, Tailwind CSS, HTML, CSS</p></div>
-  <div class="card"><h3>Backend and data</h3><p>Node.js, Express.js, REST APIs, JWT, MongoDB, MySQL</p></div>
-  <div class="card"><h3>AI/ML</h3><p>NLP, LLMs (Llama), FastAPI, Groq API</p></div>
-  <div class="card"><h3>Languages and tools</h3><p>C++, JavaScript, Python, Git, GitHub, Postman, Vercel, Render</p></div>
-</div>
+<section id="experience">
+  <h2><span>Experience</span></h2>
+  <div class="line">
+    <article class="card reveal"><span class="now">Present</span><h3>Frontend React Developer</h3><small>DAMS | eMedicoz</small>
+      <ul><li>Building React interfaces for medical students.</li></ul></article>
+    <article class="card reveal"><h3>Full Stack Developer (Freelance)</h3><small>2025 to present</small>
+      <ul><li>Developed 3+ MERN applications with REST APIs.</li><li>Added JWT and OAuth login and LLM-based features.</li><li>Deployed on Vercel and Render.</li></ul></article>
+  </div>
+</section>
 
-<h2 id="experience">Experience and education</h2>
-<div class="grid">
-  <div class="card"><h3>Full Stack Developer (Freelance)</h3><small>2025 to present</small><ul><li>Developed 3+ MERN applications with REST APIs.</li><li>Added JWT and OAuth login and LLM-based features.</li><li>Deployed on Vercel and Render.</li></ul></div>
-  <div class="card"><h3>B.Tech CSE (AI)</h3><small>2023 to 2027</small><p>KCC Institute of Technology and Management, AKTU</p><h3 style="margin-top:14px">Class XII, UP Board</h3><small>2021 to 2022, 75%</small></div>
-  <div class="card"><h3>Achievements</h3><ul><li>DSA practice on LeetCode.</li><li>Participated in Smart India Hackathon.</li><li>Participated in a 36-hour codathon.</li></ul></div>
-</div>
+<section id="education">
+  <h2><span>Education</span></h2>
+  <div class="grid">
+    <article class="card reveal"><small>2023 to 2027</small><h3>B.Tech in Computer Science (AI)</h3><p>KCC Institute of Technology and Management, AKTU</p></article>
+    <article class="card reveal"><small>2021 to 2022</small><h3>Class XII, UP Board</h3><p>75%</p></article>
+    <article class="card reveal"><small>Beyond class</small><h3>Hackathons</h3><p>Smart India Hackathon and a 36-hour codathon.</p></article>
+  </div>
+</section>
 
-<footer id="contact"><h3>Let’s talk</h3>
-  <p>Open to internships and developer roles.</p>
-  <a class="btn main" href="mailto:someshpandeycil@gmail.com">Email me</a>
+<section id="projects">
+  <h2><span>Projects</span></h2>
+  <div class="grid">
+    <article class="card reveal"><h3>PadhLoo</h3><small>AI study platform</small><p>Multilingual tutoring, photo-based question solving and auto-scored quizzes.</p><div class="chips"><i>MERN</i><i>Groq</i><i>Google login</i></div><a class="btn" href="https://my-trainer-self.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></article>
+    <article class="card reveal"><h3>TruthLens</h3><small>AI fake news detector</small><p>Checks news credibility with NLP scoring and an LLM.</p><div class="chips"><i>React</i><i>Node.js</i><i>Flask</i></div><a class="btn" href="https://truth-lens-ai-pi-nine.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></article>
+    <article class="card reveal"><h3>FoodVerse</h3><small>Food delivery app</small><p>Real-time cart, Razorpay payments and a responsive interface.</p><div class="chips"><i>MERN</i><i>Razorpay</i><i>Tailwind</i></div><a class="btn" href="https://food-verse-mern-app.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2><span>Skills</span></h2>
+  <div class="grid">
+    <div class="card reveal"><h3>Frontend</h3><div class="chips"><i>React.js</i><i>Next.js</i><i>Tailwind CSS</i><i>HTML</i><i>CSS</i></div></div>
+    <div class="card reveal"><h3>Backend and data</h3><div class="chips"><i>Node.js</i><i>Express</i><i>REST APIs</i><i>JWT</i><i>MongoDB</i><i>MySQL</i></div></div>
+    <div class="card reveal"><h3>AI/ML</h3><div class="chips"><i>NLP</i><i>LLMs</i><i>FastAPI</i><i>Groq API</i></div></div>
+    <div class="card reveal"><h3>Languages and tools</h3><div class="chips"><i>C++</i><i>JavaScript</i><i>Python</i><i>Git</i><i>Postman</i><i>Vercel</i></div></div>
+  </div>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Let’s <span>talk</span></h2><p>Have a role or a project in mind? Send me a message.</p>
+  <a class="btn main" href="mailto:someshpandeycil@gmail.com">Email me</a><button class="btn" id="copy">Copy email</button>
   <a class="btn" href="https://github.com/somesh-pandey12" target="_blank" rel="noopener">GitHub</a>
-  <a class="btn" data-link="linkedin">LinkedIn</a><a class="btn" data-link="leetcode">LeetCode</a>
-</footer>
-</div>
+  <a class="btn" href="https://www.linkedin.com/in/somesh-pandey-536222296" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://leetcode.com/u/somesh_pandey/" target="_blank" rel="noopener">LeetCode</a>
+</div></footer>
+<button id="up" aria-label="Back to top">↑</button>
 <script>
+(() => {
+  const $ = (s) => document.querySelector(s), all = (s) => document.querySelectorAll(s);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  try { if (localStorage.theme === 'light') root.classList.add('light'); } catch {}
+  $('#theme').onclick = () => { root.classList.toggle('light'); try { localStorage.theme = root.classList.contains('light') ? 'light' : 'dark'; } catch {} };
+  $('#copy').onclick = (e) => navigator.clipboard.writeText('someshpandeycil@gmail.com').then(() => { e.target.textContent = 'Copied ✓'; });
+  $('#up').onclick = () => scrollTo({ top: 0 });
 
-const links = {
-  truthlens: 'https://truth-lens-ai-pi-nine.vercel.app',
-  foodverse: 'https://food-verse-mern-app.vercel.app',
-  padhLoo: 'https://my-trainer-self.vercel.app',
-  linkedin: 'https://www.linkedin.com/in/somesh-pandey-536222296',
-  leetcode: 'https://leetcode.com/u/somesh_pandey/',
-};
-document.querySelectorAll('[data-link]').forEach((a) => {
-  const url = links[a.dataset.link];
-  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.hidden = true;
-});
+  addEventListener('scroll', () => {
+    $('#bar').style.width = (scrollY / (root.scrollHeight - innerHeight)) * 100 + '%';
+    $('#up').style.display = scrollY > 500 ? 'block' : 'none';
+    let on = '';
+    all('section, footer').forEach((s) => { if (s.getBoundingClientRect().top < 160) on = s.id; });
+    all('nav a').forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
+  }, { passive: true });
+
+  if (calm || !('IntersectionObserver' in window)) return;
+  root.classList.add('js');
+  const seen = new IntersectionObserver((list) => list.forEach((x) => {
+    if (!x.isIntersecting) return;
+    x.target.classList.add('show'); seen.unobserve(x.target);
+    x.target.querySelectorAll('[data-count]').forEach((n) => {
+      let v = 0; const end = +n.dataset.count;
+      const t = setInterval(() => { v = Math.min(end, v + Math.ceil(end / 40)); n.textContent = v; if (v === end) clearInterval(t); }, 30);
+    });
+  }), { threshold: 0.15 });
+  all('.reveal').forEach((el) => seen.observe(el));
+
+  const words = ['Frontend React Developer', 'Full Stack MERN Developer', 'AI App Builder'];
+  let w = 0, i = words[0].length, back = true;
+  (function type() {
+    i += back ? -1 : 1;
+    $('#type').textContent = words[w].slice(0, i);
+    let wait = back ? 35 : 70;
+    if (!back && i === words[w].length) { back = true; wait = 1600; }
+    else if (back && i === 0) { back = false; w = (w + 1) % words.length; }
+    setTimeout(type, wait);
+  })();
+
+  all('.grid .card').forEach((c) => {
+    c.onpointermove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = c.getBoundingClientRect();
+      c.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 7}deg) rotateX(${(0.5 - (e.clientY - r.top) / r.height) * 7}deg) translateY(-4px)`;
+    };
+    c.onpointerleave = () => { c.style.transform = ''; };
+  });
+})();
 </script>
 <script src="/bg.js"></script>
 </body>
